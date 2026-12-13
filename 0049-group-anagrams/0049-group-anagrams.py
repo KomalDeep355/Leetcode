@@ -1,16 +1,13 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        groups = defaultdict(list)
-
-        for word in strs:
-            count = [0] * 26
-
-            for char in word:
-                count[ord(char) - ord('a')] += 1
-
-            groups[tuple(count)].append(word)
-
-        return list(groups.values())
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        cabinet = {}
+        for words in strs:
+            key = "".join(sorted(words))
+            if key in cabinet:
+                cabinet[key].append(words)
+            else:
+                cabinet[key] = [words]
+        return list(cabinet.values())
 
 # Synced seamlessly with LeetHub Pro
 # Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
